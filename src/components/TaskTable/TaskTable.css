@@ -1,0 +1,30 @@
+/* TaskTable.css */
+
+/* Container của Table */
+.task-table-container {
+  margin-top: 0;
+}
+
+/* Style cho Table */
+.ant-table {
+  border-radius: 8px;
+  overflow: hidden;
+  width: 880px; /* Khoá cứng chiều rộng */
+  table-layout: fixed;
+}
+
+/* Style cho header của Table */
+.ant-table-thead > tr > th {
+  background: #fafafa;
+  font-weight: bold;
+}
+
+/* Style cho các ô dữ liệu */
+.ant-table-tbody > tr > td {
+  padding: 12px;
+}
+
+/* Style cho Tag trong cột Trạng Thái */
+.ant-tag {
+  font-size: 14px;
+}

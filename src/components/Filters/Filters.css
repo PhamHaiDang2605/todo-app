@@ -1,0 +1,16 @@
+.filters-container {
+  margin-bottom: 24px;
+}
+
+.filters-container .ant-select,
+.filters-container .ant-picker {
+  width: 100%;
+}
+
+.filters-container .ant-btn {
+  margin-right: 8px; /* Đồng nhất khoảng cách giữa nút "Đặt Lại" và "Thêm công việc mới" */
+}
+
+.filters-container .ant-btn:last-child {
+  margin-right: 0; /* Loại bỏ margin-right cho nút cuối cùng */
+}
