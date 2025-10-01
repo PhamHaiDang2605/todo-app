@@ -119,3 +119,17 @@ body {
   font-weight: 500;
   color: #2c3e50;
 }
+
+/* Thêm style cho TaskTable container */
+.task-table-container {
+  margin-top: 0;
+}
+
+/* Thêm style cho TaskForm modal */
+.task-modal .ant-modal-body {
+  padding: 24px;
+}
+
+.task-form .ant-form-item {
+  margin-bottom: 16px;
+}

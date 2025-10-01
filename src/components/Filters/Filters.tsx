@@ -1,6 +1,7 @@
 import React from 'react';
 import { Input, Select, DatePicker, Button, Row, Col } from 'antd';
 import dayjs from 'dayjs';
+
 const { RangePicker } = DatePicker;
 
 interface FiltersProps {
@@ -9,9 +10,9 @@ interface FiltersProps {
   onFilterDate: (dates: [string, string] | null) => void;
   onReset: () => void;
   onAddTask: () => void;
-  search: string; // Thêm prop để đồng bộ giá trị tìm kiếm
-  filterStatus: string | undefined; // Thêm prop để đồng bộ trạng thái
-  filterDates: [string, string] | null; // Thêm prop để đồng bộ ngày
+  search: string;
+  filterStatus: string | undefined;
+  filterDates: [string, string] | null;
 }
 
 const Filters: React.FC<FiltersProps> = ({ 
@@ -29,14 +30,14 @@ const Filters: React.FC<FiltersProps> = ({
       <Col span={6}>
         <Input 
           placeholder="Tìm theo tên công việc" 
-          value={search} // Đồng bộ giá trị với state
+          value={search}
           onChange={(e) => onSearch(e.target.value)} 
         />
       </Col>
       <Col span={6}>
         <Select 
           placeholder="Lọc theo trạng thái" 
-          value={filterStatus} // Đồng bộ giá trị với state
+          value={filterStatus}
           onChange={onFilterStatus} 
           allowClear
         >
@@ -48,7 +49,7 @@ const Filters: React.FC<FiltersProps> = ({
       <Col span={6}>
         <RangePicker 
           format="YYYY-MM-DD" 
-          value={filterDates ? [dayjs(filterDates[0], 'YYYY-MM-DD'), dayjs(filterDates[1], 'YYYY-MM-DD')] : null} // Đồng bộ ngày
+          value={filterDates ? [dayjs(filterDates[0], 'YYYY-MM-DD'), dayjs(filterDates[1], 'YYYY-MM-DD')] : null}
           placeholder={['Từ ngày', 'Đến ngày']} 
           onChange={(_dates, dateStrings) => onFilterDate(dateStrings as [string, string] | null)} 
         />

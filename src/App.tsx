@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Layout, message, Row, Col } from 'antd';
+import { Layout, message, Row, Col, Modal, Button } from 'antd';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header/Header';
 import TaskForm from './components/TaskForm/TaskForm';
@@ -16,6 +16,8 @@ const App: React.FC = () => {
   const [filteredTasks, setFilteredTasks] = useState<Task[]>([]);
   const [open, setOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [openDetail, setOpenDetail] = useState(false);
+  const [detailTask, setDetailTask] = useState<Task | null>(null);
   const [search, setSearch] = useState('');
   const [filterStatus, setFilterStatus] = useState<string | undefined>(undefined);
   const [filterDates, setFilterDates] = useState<[string, string] | null>(null);
@@ -77,8 +79,14 @@ const App: React.FC = () => {
     setOpen(false);
   };
 
-  const handleEdit = (task: Task) => {
-    setEditingTask(task);
+  const handleViewDetail = (task: Task) => {
+    setDetailTask(task);
+    setOpenDetail(true);
+  };
+
+  const handleEditFromDetail = () => {
+    setOpenDetail(false);
+    setEditingTask(detailTask);
     setOpen(true);
   };
 
@@ -96,7 +104,7 @@ const App: React.FC = () => {
     setSearch('');
     setFilterStatus(undefined);
     setFilterDates(null);
-    applyFilters(); // Gọi lại applyFilters để cập nhật ngay lập tức
+    applyFilters();
   };
 
   const paginatedTasks = filteredTasks.slice((currentPage - 1) * pageSize, currentPage * pageSize);
@@ -115,9 +123,9 @@ const App: React.FC = () => {
                   onFilterDate={setFilterDates}
                   onReset={handleReset}
                   onAddTask={() => { setEditingTask(null); setOpen(true); }}
-                  search={search} // Truyền giá trị search
-                  filterStatus={filterStatus} // Truyền giá trị filterStatus
-                  filterDates={filterDates} // Truyền giá trị filterDates
+                  search={search}
+                  filterStatus={filterStatus}
+                  filterDates={filterDates}
                 />
               </div>
             </Col>
@@ -128,7 +136,7 @@ const App: React.FC = () => {
                 <TaskTable
                   tasks={paginatedTasks}
                   totalTasks={filteredTasks.length}
-                  onEdit={handleEdit}
+                  onViewDetail={handleViewDetail}
                   onDelete={handleDelete}
                   onPageChange={handlePageChange}
                   currentPage={currentPage}
@@ -143,6 +151,29 @@ const App: React.FC = () => {
             onSubmit={handleSubmit}
             editingTask={editingTask}
           />
+          <Modal
+            title="Chi Tiết Công Việc"
+            open={openDetail}
+            onCancel={() => setOpenDetail(false)}
+            footer={[
+              <Button key="thoat" onClick={() => setOpenDetail(false)}>
+                Thoát
+              </Button>,
+              <Button key="sua" type="primary" onClick={handleEditFromDetail}>
+                Sửa
+              </Button>,
+            ]}
+          >
+            {detailTask && (
+              <div>
+                <p><strong>Tên:</strong> {detailTask.name}</p>
+                <p><strong>Mô Tả:</strong> {detailTask.description || 'Không có mô tả'}</p>
+                <p><strong>Chủ Đề:</strong> {detailTask.topic}</p>
+                <p><strong>Trạng Thái:</strong> {detailTask.status === 'to-do' ? 'Chờ Làm' : detailTask.status === 'in-progress' ? 'Đang Làm' : 'Hoàn Thành'}</p>
+                <p><strong>Ngày Hết Hạn:</strong> {detailTask.deadline}</p>
+              </div>
+            )}
+          </Modal>
         </Content>
       </Layout>
       <Routes>

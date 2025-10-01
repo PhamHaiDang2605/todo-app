@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Form, Input, Select, DatePicker, Button, Modal, message } from 'antd';
 import dayjs from 'dayjs';
 import type { Task } from '../../types/Task';
-import './TaskForm.css';
+import './TaskForm.css'; // Giữ import riêng nếu có CSS riêng
 
 interface TaskFormProps {
   open: boolean;
@@ -54,8 +54,8 @@ const TaskForm: React.FC<TaskFormProps> = ({ open, onClose, onSubmit, editingTas
       open={open}
       onCancel={onClose}
       footer={[
-        <Button key="cancel" onClick={onClose} className="modal-cancel-btn">Thoát</Button>,
-        <Button key="submit" type="primary" onClick={handleSubmit} className="modal-submit-btn">Đồng ý</Button>,
+        <Button key="thoat" onClick={onClose}>Thoát</Button>,
+        <Button key="dongy" type="primary" onClick={handleSubmit}>Đồng ý</Button>,
       ]}
       className="task-modal"
     >
